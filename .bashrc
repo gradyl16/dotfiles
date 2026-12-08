@@ -69,8 +69,6 @@ if [ "$TERM" = "linux" ]; then     # Apply dracula theme to raw tty
 	clear
 fi
 
-source $(dirname $(gem which colorls))/tab_complete.sh
-
 export MANPAGER="/usr/bin/less -s -M +Gg"
 export LESS_TERMCAP_mb=$'\e[1;31m'      # begin bold
 export LESS_TERMCAP_md=$'\e[1;34m'      # begin blink
@@ -81,7 +79,7 @@ export LESS_TERMCAP_se=$'\e[0m'         # reset reverse video
 export LESS_TERMCAP_ue=$'\e[0m'         # reset underline
 export GROFF_NO_SGR=1                   # for konsole
 
-eval "$(oh-my-posh init bash --config "$HOME/.config/oh-my-posh/powerlevel10k_dracula.omp.json")"
+eval "$(oh-my-posh init bash --config "$HOME/.config/oh-my-posh/catppuccin.omp.json")"
 eval "$(oh-my-posh enable upgrade)"
 
 # Dracula theme for Docker BuildKit - https://draculatheme.com/docker
