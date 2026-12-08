@@ -1,17 +1,17 @@
 -- =================
 -- === Variables ===
 -- =================
---
--- See https://wiki.hypr.land/Configuring/Basics/Variables/
 
 hl.config({
 	general = {
 		border_size = 2,
+		gaps_in = 3,
+		gaps_out = 10,
 	},
 	group = {
 		merge_groups_on_drag = false,
 		groupbar = {
-			indicator_height = 5,
+			indicator_height = 4,
 			render_titles = false,
 			keep_upper_gap = false,
 
