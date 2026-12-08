@@ -151,5 +151,7 @@ if [[ -z "$ZELLIJ" ]]; then
     fi
 fi
 
+eval "$(zoxide init bash)"
+
 # Display cool art
 fastfetch
