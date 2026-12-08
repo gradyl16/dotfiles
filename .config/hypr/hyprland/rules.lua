@@ -35,7 +35,7 @@ hl.window_rule({
 		class = "slack",
 	},
 	workspace = "1",
-    group = "invade",
+	group = "invade",
 	no_initial_focus = true,
 })
 
@@ -49,21 +49,10 @@ hl.window_rule({
 	no_initial_focus = true,
 })
 
--- Desktop app fixes
 hl.window_rule({
-	name = "zoom-menu-stabilize",
+	name = "zoom-children-float",
 	match = {
-		class = "zoom",
-		title = "menu window",
+		class = "^Zoom$",
 	},
-	stay_focused = true,
-})
-
-hl.window_rule({
-	name = "zoom-toolbar-stabilize",
-	match = {
-		class = "zoom",
-		title = "Toolbar Menu",
-	},
-	stay_focused = true,
+	float = true,
 })
