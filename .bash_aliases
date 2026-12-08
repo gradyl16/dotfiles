@@ -1,6 +1,5 @@
 # ls aliases (colorls)
 if [ -x /usr/bin/dircolors ]; then
-  alias ls='colorls -lh --color=auto --dark'
   alias dir='dir --color=auto'
   alias vdir='vdir --color=auto'
 
@@ -9,9 +8,9 @@ if [ -x /usr/bin/dircolors ]; then
   alias egrep='egrep --color=auto'
 fi
 
-alias ll='ls -lah --color=auto --dark'
-alias la='ls -A --color=auto --dark'
-alias l='ls -lh --color=auto --dark'
+alias ll='ls -lah --color=auto'
+alias la='ls -A --color=auto'
+alias l='ls -lh --color=auto'
 
 # Dir changing shortcuts
 alias ..='cd ..'
