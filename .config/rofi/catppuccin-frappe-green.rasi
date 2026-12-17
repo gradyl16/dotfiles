@@ -1,4 +1,3 @@
-/* Catppuccin Frappé, colours copied from fuzzel/catppuccin-frappe-green.ini */
 * {
     bg:          #303446dd;
     fg:          #c6d0f5;

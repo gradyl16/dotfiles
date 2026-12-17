@@ -1,13 +1,9 @@
 #!/bin/sh
-# i3lock-color lock screen for beijing, modelled on shibuya's hyprlock.conf:
-# blurred, darkened wallpaper; big clock with a mauve colon; date; greeting; green ring.
-# Run by xss-lock (suspend / loginctl lock-session) and $mod+Escape.
 wp=$HOME/Pictures/wallpapers/catppuccin/dominik-mayer-7.jpg
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/i3lock
 res=$(xrandr --current | awk '/\*/ {print $1; exit}')
 img=$cache/lock-$res.png
 
-# hyprlock: blur_passes 3, blur_size 7, brightness 0.55. Rendered once per resolution.
 if [ ! -s "$img" ] || [ "$wp" -nt "$img" ]; then
   mkdir -p "$cache"
   magick "$wp" -resize "$res^" -gravity center -extent "$res" \
@@ -20,7 +16,6 @@ elif [ "$h" -lt 12 ]; then greet="Good morning"
 elif [ "$h" -lt 18 ]; then greet="Good afternoon"
 else greet="Good evening"; fi
 
-# Catppuccin Frappé
 text=c6d0f5ff; sub=b5bfe2ff; ov1=838ba7ff; green=a6d189ff; mauve=ca9ee6ff
 red=e78284ff; peach=ef9f76ff; glass=30344699; none=00000000
 

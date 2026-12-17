@@ -41,7 +41,6 @@ xterm*|rxvt*)
     ;;
 esac
 
-# Prompt: starship, Catppuccin Frappé (~/.config/starship.toml)
 eval "$(starship init bash)"
 # ========================
 

@@ -1,4 +1,3 @@
-# Status bar for i3 on beijing (wayle's modules on shibuya). Theme ships with i3status-rust.
 [theme]
 theme = "ctp-frappe"
 [theme.overrides]

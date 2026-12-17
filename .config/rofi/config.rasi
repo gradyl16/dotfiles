@@ -1,4 +1,3 @@
-/* rofi on beijing, styled like fuzzel on shibuya (Catppuccin Frappé, green accent). */
 configuration {
     modi: "drun,run,window";
     show-icons: true;
