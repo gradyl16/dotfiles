@@ -31,6 +31,8 @@ adbkill() {
 
 # Misc
 alias s='kitten ssh'
+alias sb='s -i ~/.ssh/shibuya dylen@beijing'
+alias st='s -i ~/.ssh/shibuya dylen@tokyo'
 alias g='git'
 alias pipsh='pipenv shell --fancy'
 

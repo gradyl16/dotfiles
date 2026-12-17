@@ -41,52 +41,8 @@ xterm*|rxvt*)
     ;;
 esac
 
-# Enable color support of (regular) ls
-if [ -x /usr/bin/dircolors ]; then
-    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-fi
-
-# Dracula stuff
-if [ "$TERM" = "linux" ]; then     # Apply dracula theme to raw tty
-	printf %b '\e[40m' '\e[8]' # set default background to color 0 'dracula-bg'
-	printf %b '\e[37m' '\e[8]' # set default foreground to color 7 'dracula-fg'
-	printf %b '\e]P0282a36'    # redefine 'black'          as 'dracula-bg'
-	printf %b '\e]P86272a4'    # redefine 'bright-black'   as 'dracula-comment'
-	printf %b '\e]P1ff5555'    # redefine 'red'            as 'dracula-red'
-	printf %b '\e]P9ff7777'    # redefine 'bright-red'     as '#ff7777'
-	printf %b '\e]P250fa7b'    # redefine 'green'          as 'dracula-green'
-	printf %b '\e]PA70fa9b'    # redefine 'bright-green'   as '#70fa9b'
-	printf %b '\e]P3f1fa8c'    # redefine 'brown'          as 'dracula-yellow'
-	printf %b '\e]PBffb86c'    # redefine 'bright-brown'   as 'dracula-orange'
-	printf %b '\e]P4bd93f9'    # redefine 'blue'           as 'dracula-purple'
-	printf %b '\e]PCcfa9ff'    # redefine 'bright-blue'    as '#cfa9ff'
-	printf %b '\e]P5ff79c6'    # redefine 'magenta'        as 'dracula-pink'
-	printf %b '\e]PDff88e8'    # redefine 'bright-magenta' as '#ff88e8'
-	printf %b '\e]P68be9fd'    # redefine 'cyan'           as 'dracula-cyan'
-	printf %b '\e]PE97e2ff'    # redefine 'bright-cyan'    as '#97e2ff'
-	printf %b '\e]P7f8f8f2'    # redefine 'white'          as 'dracula-fg'
-	printf %b '\e]PFffffff'    # redefine 'bright-white'   as '#ffffff'
-	clear
-fi
-
-export MANPAGER="/usr/bin/less -s -M +Gg"
-export LESS_TERMCAP_mb=$'\e[1;31m'      # begin bold
-export LESS_TERMCAP_md=$'\e[1;34m'      # begin blink
-export LESS_TERMCAP_so=$'\e[01;45;37m'  # begin reverse video
-export LESS_TERMCAP_us=$'\e[01;36m'     # begin underline
-export LESS_TERMCAP_me=$'\e[0m'         # reset bold/blink
-export LESS_TERMCAP_se=$'\e[0m'         # reset reverse video
-export LESS_TERMCAP_ue=$'\e[0m'         # reset underline
-export GROFF_NO_SGR=1                   # for konsole
-
-eval "$(oh-my-posh init bash --config "$HOME/.config/oh-my-posh/catppuccin.omp.json")"
-eval "$(oh-my-posh enable upgrade)"
-
-# Dracula theme for Docker BuildKit - https://draculatheme.com/docker
-export BUILDKIT_COLORS="run=189,147,249:cancel=241,250,140:error=255,85,85:warning=241,250,140"
-
-# Colored GCC warnings and errors
-export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
+# Prompt: starship, Catppuccin Frappé (~/.config/starship.toml)
+eval "$(starship init bash)"
 # ========================
 
 # === Cmd line QoL ===
@@ -100,6 +56,9 @@ if [ -f ~/.bash_paths ]; then
     . ~/.bash_paths
 fi
 
+# Better dir navigation
+eval "$(zoxide init bash)"
+
 # Enable programmable completion features (you don't need to
 # enable this, if it's already enabled in /etc/bash.bashrc and
 # /etc/profile sources /etc/bash.bashrc).
@@ -110,6 +69,7 @@ if ! shopt -oq posix; then
     . /etc/bash_completion
   fi
 fi
+# ========================
 
 # Neovim (editor) env vars
 export EDITOR="nvim"
@@ -142,7 +102,9 @@ gpg-connect-agent updatestartuptty /bye > /dev/null
 # =================
 
 # Terminal multiplexing
-if [[ -z "$ZELLIJ" ]]; then
+# Not over SSH: you are usually already inside zellij on the machine you came from.
+# For zellij on a remote host anyway: ssh -t host zellij attach --create Environment
+if [[ -z "$ZELLIJ" && -z "$SSH_CONNECTION" ]] && command -v zellij >/dev/null; then
     sessions=$(zellij list-sessions --short 2>/dev/null)
     if [[ -n "$sessions" ]]; then
         zellij attach "$(head -n 1 <<< "$sessions")"
@@ -151,7 +113,11 @@ if [[ -z "$ZELLIJ" ]]; then
     fi
 fi
 
-eval "$(zoxide init bash)"
-
 # Display cool art
-fastfetch
+command -v fastfetch >/dev/null && fastfetch
+
+# Problems found by the daily health check (~/infra/maintenance), until they're fixed
+if [[ -s /var/lib/health/problems ]]; then
+  printf '\033[1;31mhealth:\033[0m %s\n' "$(head -1 /var/lib/health/problems)"
+  (($(wc -l </var/lib/health/problems) > 1)) && printf '        and %d more (sudo health)\n' $(($(wc -l </var/lib/health/problems) - 1))
+fi
