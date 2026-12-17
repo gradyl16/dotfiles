@@ -1,0 +1,26 @@
+# Notifications on beijing (wayle draws them on shibuya). Catppuccin Frappé.
+[global]
+font = Proxima Nova 11
+monitor = 0
+follow = mouse
+origin = top-right
+offset = (10, 46)
+width = (0, 380)
+padding = 10
+horizontal_padding = 12
+frame_width = 2
+corner_radius = 6
+gap_size = 6
+icon_theme = Papirus-Dark
+enable_recursive_icon_lookup = true
+max_icon_size = 48
+separator_color = frame
+background = "#303446"
+foreground = "#c6d0f5"
+frame_color = "#8caaee"
+highlight = "#a6d189"
+
+[urgency_low]
+frame_color = "#51576d"
+[urgency_critical]
+frame_color = "#ef9f76"

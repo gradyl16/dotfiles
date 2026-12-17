@@ -1,0 +1,13 @@
+/* rofi on beijing, styled like fuzzel on shibuya (Catppuccin Frappé, green accent). */
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "Proxima Nova 12";
+    drun-display-format: "{name}";
+    display-drun: "";
+    display-run: "";
+    display-window: "";
+    terminal: "kitty";
+}
+@theme "catppuccin-frappe-green"

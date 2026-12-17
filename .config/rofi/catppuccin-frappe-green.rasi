@@ -1,0 +1,29 @@
+/* Catppuccin Frappé, colours copied from fuzzel/catppuccin-frappe-green.ini */
+* {
+    bg:          #303446dd;
+    fg:          #c6d0f5;
+    prompt:      #b5bfe2;
+    placeholder: #838ba7;
+    accent:      #a6d189;
+    selection:   #626880;
+
+    background-color: transparent;
+    text-color:       @fg;
+    margin: 0; padding: 0; spacing: 0;
+}
+window {
+    width: 30em;
+    background-color: @bg;
+    border: 1px;
+    border-color: @accent;
+    border-radius: 10px;
+}
+mainbox  { padding: 8px 0; }
+inputbar { padding: 6px 40px 10px; spacing: 8px; children: [prompt, entry]; }
+prompt   { text-color: @prompt; }
+entry    { placeholder: "Search"; placeholder-color: @placeholder; }
+listview { lines: 15; fixed-height: false; scrollbar: false; padding: 0 0; }
+element  { padding: 4px 40px; spacing: 10px; }
+element-icon { size: 1.2em; }
+element-text { vertical-align: 0.5; highlight: bold #a6d189; }
+element selected { background-color: @selection; }
