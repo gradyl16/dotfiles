@@ -14,32 +14,17 @@ If you plan to use these dotfiles on a new install, be sure to follow the [Arch 
 
 #### Dependency Installation
 
-Now that you have a working system, set up an AUR helper (I use [`paru`](https://github.com/Morganamilo/paru)) so we can install all of our package dependencies. `./install_packages.sh` will take a while to finish executing if you did not modify the package list (`pkgs.txt`).
-
-```bash
-cd /tmp
-git clone https://aur.archlinux.org/paru.git
-cd paru
-makepkg -si
-
-cd
-git clone https://github.com/gradyl16/dotfiles
-cd dotfiles/utils
-./install_pkgs.sh
-```
+Package lists, services and a bootstrap script live in my private `~/infra/install/` folder
+(synced between my machines, not on GitHub): `bootstrap.sh` installs paru, every package,
+these dotfiles (with `stow`), and enables services. For someone else using these dots: install
+[`paru`](https://github.com/Morganamilo/paru), then whatever the configs below need.
 
 #### Third Party Dependencies
 
-I use a variety of software that isn't packaged by Arch or the community (or that I prefer from another provider). Here you can find the installation documentation for each piece of software.
-
-- `colorls` => `gem install colorls`
-- [Oh My Posh](https://ohmyposh.dev/docs/installation/linux) (Shell decorator) => `curl -s https://ohmyposh.dev/install.sh | bash -s`
-
-> [!IMPORTANT]
-> My Zellij config will *not* work unless the autolock path is changed to match your user. Currently, it's hardcoded to my desktop user.
-- [Zellij](https://zellij.dev/documentation/installation.html) (Terminal Multiplexer) => `cargo install zellij --locked`
-
-- [Bun](https://bun.com/docs/installation) (Bundler) => `curl -fsSL https://bun.com/install | bash`
+- [Oh My Posh](https://ohmyposh.dev/docs/installation/linux) (prompt) => `curl -s https://ohmyposh.dev/install.sh | bash -s`
+  (`.bashrc` skips it where it isn't installed)
+- [Zellij](https://zellij.dev/documentation/installation.html) (terminal multiplexer) => `cargo install zellij --locked`
+- [Bun](https://bun.com/docs/installation) (bundler) => `curl -fsSL https://bun.com/install | bash`
 
 ---
 
@@ -96,8 +81,7 @@ This config has an entire repository to itself. If you don't recursively clone s
 
 ### Themes
 
-- [Dracula Theme](https://draculatheme.com)
-- [Catpuccin Theme](https://catpuccin.com)
+- [Catppuccin](https://catppuccin.com) Frappé everywhere, official ports only
 
 ## Misc
 
