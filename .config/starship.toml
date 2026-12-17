@@ -18,14 +18,11 @@ truncation_length = 4
 style = "bold lavender"
 
 [username]
-style_user = "bold green"
-style_root = "bold red"
-format = "[$user]($style)"
+style_user = "bold pink"
+style_root = "bold maroon"
 
 [hostname]
-ssh_symbol = ""
-style = "bold sapphire"
-format = "[@](overlay1)[$hostname]($style) [ $ssh_symbol](teal) [in](overlay0) "
+style = "bold teal"
 
 [palettes.catppuccin_frappe]
 rosewater = "#f2d5cf"
