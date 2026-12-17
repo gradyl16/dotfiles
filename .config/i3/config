@@ -203,7 +203,6 @@ bar {
     position top
     status_command i3status-rs ~/.config/i3status-rust/config.toml
     font pango:FiraCode Nerd Font Propo 10
-    tray_output primary
     tray_padding 4
     workspace_min_width 28
     separator_symbol " "
