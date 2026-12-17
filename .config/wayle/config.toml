@@ -1,2 +1,18 @@
 # Wayle configuration file
+# Settings changed from wayle's UI or `wayle config set` go to runtime.toml (not linked by stow,
+# so not part of a fresh install). Anything that should survive a reinstall belongs here.
 
+# Catppuccin Frappé, green accent. Wayle has no official Catppuccin port; these are the
+# official palette values (github.com/catppuccin/palette, palette.json):
+# bg=crust surface=mantle elevated=base fg=text fg-muted=subtext1 primary=green (accent)
+[styling.palette]
+bg = "#232634"
+surface = "#292c3c"
+elevated = "#303446"
+fg = "#c6d0f5"
+fg-muted = "#b5bfe2"
+primary = "#a6d189"
+red = "#e78284"
+yellow = "#e5c890"
+green = "#a6d189"
+blue = "#8caaee"

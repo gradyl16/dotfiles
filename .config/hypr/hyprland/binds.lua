@@ -4,7 +4,7 @@
 
 local main_mod = "SUPER"
 
-local term = "kitty"
+local term = os.getenv("HOME") .. "/.config/hypr/scripts/term.sh"  -- kitty, smaller font on DP-2
 local file_manager = "nemo"
 local browser = "brave"
 local menu = "fuzzel"
@@ -14,11 +14,11 @@ hl.bind(main_mod .. " + T", hl.dsp.exec_cmd(term))
 hl.bind(main_mod .. " + Q", hl.dsp.window.close())
 hl.bind(main_mod .. " + F", hl.dsp.exec_cmd(file_manager))
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(main_mod .. " + V", hl.dsp.exec_cmd("cliphist list | " .. menu .. " --dmenu | cliphist decode | wl-copy,"))
+hl.bind(main_mod .. " + V", hl.dsp.exec_cmd("cliphist list | " .. menu .. " --dmenu | cliphist decode | wl-copy"))
 hl.bind(main_mod .. " + N", hl.dsp.exec_cmd(menu))
 hl.bind(main_mod .. " + M", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(main_mod .. " + P", hl.dsp.window.pseudo())
-hl.bind(main_mod .. " + Escape", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(main_mod .. " + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(main_mod .. " + S", hl.dsp.group.toggle())
 
 hl.bind(main_mod .. " + h", hl.dsp.focus({ direction = "left" }))
@@ -65,7 +65,7 @@ hl.bind(main_mod .. " + SHIFT + 6", hl.dsp.window.move({ workspace = 6 }))
 hl.bind(main_mod .. " + SHIFT + 7", hl.dsp.window.move({ workspace = 7 }))
 hl.bind(main_mod .. " + SHIFT + 8", hl.dsp.window.move({ workspace = 8 }))
 hl.bind(main_mod .. " + SHIFT + 9", hl.dsp.window.move({ workspace = 9 }))
-hl.bind(main_mod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = 0 }))
+hl.bind(main_mod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = 10 }))
 hl.bind("ALT + SHIFT + 1", hl.dsp.window.move({ workspace = 1, follow = false }))
 hl.bind("ALT + SHIFT + 2", hl.dsp.window.move({ workspace = 2, follow = false }))
 hl.bind("ALT + SHIFT + 3", hl.dsp.window.move({ workspace = 3, follow = false }))
@@ -75,7 +75,7 @@ hl.bind("ALT + SHIFT + 6", hl.dsp.window.move({ workspace = 6, follow = false })
 hl.bind("ALT + SHIFT + 7", hl.dsp.window.move({ workspace = 7, follow = false }))
 hl.bind("ALT + SHIFT + 8", hl.dsp.window.move({ workspace = 8, follow = false }))
 hl.bind("ALT + SHIFT + 9", hl.dsp.window.move({ workspace = 9, follow = false }))
-hl.bind("ALT + SHIFT + 0", hl.dsp.window.move({ workspace = 0, follow = false }))
+hl.bind("ALT + SHIFT + 0", hl.dsp.window.move({ workspace = 10, follow = false }))
 
 -- Example special workspace (scratchpad)
 hl.bind(main_mod .. " + G", hl.dsp.workspace.toggle_special("magic"))
