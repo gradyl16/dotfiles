@@ -15,6 +15,13 @@ hl.window_rule({
 	decorate = false,
 })
 
+hl.window_rule({
+	match = {
+		class = "^(hyprpolkitagent|gcr-prompter)$",
+	},
+	decorate = true,
+})
+
 hl.config({
 	general = {
 		col = {
