@@ -8,9 +8,10 @@ if [ -x /usr/bin/dircolors ]; then
   alias egrep='egrep --color=auto'
 fi
 
-alias ll='ls -lah --color=auto'
-alias la='ls -A --color=auto'
-alias l='ls -lh --color=auto'
+alias ls='lsd'
+alias ll='lsd -lA'
+alias la='lsd -A'
+alias l='lsd -l'
 
 # Dir changing shortcuts
 alias ..='cd ..'

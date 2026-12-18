@@ -41,6 +41,7 @@ xterm*|rxvt*)
     ;;
 esac
 
+export LS_COLORS="$(vivid generate catppuccin-frappe)"
 eval "$(starship init bash)"
 # ========================
 
