@@ -8,20 +8,6 @@ hl.window_rule({
 	border_color = M.peach,
 })
 
-hl.window_rule({
-	match = {
-		float = true,
-	},
-	decorate = false,
-})
-
-hl.window_rule({
-	match = {
-		class = "^(hyprpolkitagent|gcr-prompter)$",
-	},
-	decorate = true,
-})
-
 hl.config({
 	general = {
 		col = {
