@@ -16,3 +16,6 @@ red = "#e78284"
 yellow = "#e5c890"
 green = "#a6d189"
 blue = "#8caaee"
+
+[modules.dashboard]
+dropdown-logout-command = "hyprshutdown -t 'Hibernating...' -p 'systemctl hibernate'"
