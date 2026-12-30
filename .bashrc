@@ -118,6 +118,12 @@ command -v fastfetch >/dev/null && fastfetch
 
 # Problems found by the daily health check (~/infra/maintenance), until they're fixed
 if [[ -s /var/lib/health/problems ]]; then
-  printf '\033[1;31mhealth:\033[0m %s\n' "$(head -1 /var/lib/health/problems)"
-  (($(wc -l </var/lib/health/problems) > 1)) && printf '        and %d more (sudo health)\n' $(($(wc -l </var/lib/health/problems) - 1))
+  mapfile -t _hp < <(grep -v '^failed services:' /var/lib/health/problems)
+  _hf=$(systemctl --failed --no-legend --plain | awk '{print $1}' | paste -sd' ')
+  [[ -n $_hf ]] && _hp=("failed services: $_hf (systemctl status NAME)" "${_hp[@]}")
+  if ((${#_hp[@]})); then
+    printf '\033[1;31mhealth:\033[0m %s\n' "${_hp[0]}"
+    ((${#_hp[@]} > 1)) && printf '        and %d more (sudo health)\n' $((${#_hp[@]} - 1))
+  fi
+  unset _hp _hf
 fi
