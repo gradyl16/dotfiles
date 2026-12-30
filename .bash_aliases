@@ -34,8 +34,16 @@ adbkill() {
 alias s='kitten ssh'
 alias sb='ssh -i ~/.ssh/shibuya dylen@beijing'
 alias st='ssh -i ~/.ssh/shibuya dylen@tokyo'
+alias sy='ssh -i ~/.ssh/shibuya root@yokohama'
 alias g='git'
+
+if [ "$HOSTNAME" = beijing ] && [ -x ~/infra/selfhost/dc ]; then
+  alias dc='sudo ~/infra/selfhost/dc'
+fi
 alias pipsh='pipenv shell --fancy'
+
+tomovies() { rsync -rlth --chmod=g+w --info=progress2 --partial "$@" beijing:/mnt/multi/media/movies/; }
+totv() { rsync -rlth --chmod=g+w --info=progress2 --partial "$@" beijing:/mnt/multi/media/tv/; }
 
 zds() {
   zellij list-sessions --short | while IFS= read -r session; do
