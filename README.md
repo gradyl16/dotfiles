@@ -100,8 +100,9 @@ This config has an entire repository to itself. If you don't recursively clone s
 
 ### Themes
 
-- [Catppuccin](https://catppuccin.com) Frappé everywhere, official ports where they exist. kitty, zellij and Neovim use
-  the Mocha accents on top of Frappé for a more pastel look
+- [Catppuccin](https://catppuccin.com) Frappé everywhere, with Mocha's softer accents. The theme files are the official ports
+  with their 14 accent colors swapped by `pastel.sh`. To update one, download the official file over it and run
+  `./pastel.sh` again. GTK, cursors and folder icons come from packages and keep Frappé's own accents
 
 ## Misc
 
