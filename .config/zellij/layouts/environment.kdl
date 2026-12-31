@@ -1,0 +1,34 @@
+layout {
+    default_tab_template {
+        children
+        pane size=1 borderless=true {
+            plugin location="soft-bar"
+        }
+    }
+
+    tab name="Monitor" cwd="~/dotfiles" focus=true {
+        pane command="btop"
+    }
+
+    tab name="Desktop" cwd="~/dotfiles" {
+        pane size="65%" focus=true command="nvim" {
+            args "."
+        }
+        pane size="35%"
+    }
+
+    tab name="Infra" cwd="~/infra" {
+        pane size="75%" focus=true command="nvim" {
+            args "."
+        }
+        pane size="25%" split_direction="vertical" {
+            pane size="30%"
+            pane size="35%" command="ssh" {
+                args "-i" "/home/dylen/.ssh/shibuya" "dylen@beijing"
+            }
+            pane size="35%" command="ssh" {
+                args "-i" "/home/dylen/.ssh/shibuya" "dylen@tokyo"
+            }
+        }
+    }
+}

@@ -109,11 +109,12 @@ fi
 # Not over SSH: you are usually already inside zellij on the machine you came from.
 # For zellij on a remote host anyway: ssh -t host zellij attach --create Environment
 if [[ -z "$ZELLIJ" && -z "$SSH_CONNECTION" ]] && command -v zellij >/dev/null; then
-    sessions=$(zellij list-sessions --short 2>/dev/null)
-    if [[ -n "$sessions" ]]; then
-        zellij attach "$(head -n 1 <<< "$sessions")"
+    sessions=$(zellij list-sessions --no-formatting 2>/dev/null)
+    if grep '^Environment \[' <<< "$sessions" | grep -qv '(EXITED'; then
+        zellij attach "$(zellij list-sessions --short | head -n 1)"
     else
-        zellij attach --create Environment
+        zellij delete-session Environment &>/dev/null
+        zellij attach --create Environment options --default-layout environment
     fi
 fi
 
