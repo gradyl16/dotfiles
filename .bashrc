@@ -24,25 +24,8 @@ shopt -s globstar
 # ===============
 
 # === SHELL DECORATION ===
-# Set a fancy prompt (non-color, unless we know we "want" color)
-case "$TERM" in
-    xterm-color|*-256color) color_prompt=yes;;
-esac
-
-# Make less more friendly for non-text input files, see lesspipe(1)
-[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
-
-# If this is an xterm set the title to user@host:dir
-case "$TERM" in
-xterm*|rxvt*)
-    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
-    ;;
-*)
-    ;;
-esac
-
-export LS_COLORS="$(vivid generate catppuccin-frappe)"
-eval "$(starship init bash)"
+command -v vivid >/dev/null && export LS_COLORS="$(vivid generate catppuccin-frappe)"
+command -v starship >/dev/null && eval "$(starship init bash)"
 # ========================
 
 # === Cmd line QoL ===

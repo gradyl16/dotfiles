@@ -1,4 +1,4 @@
-# ls aliases (colorls)
+# ls aliases (lsd)
 if [ -x /usr/bin/dircolors ]; then
   alias dir='dir --color=auto'
   alias vdir='vdir --color=auto'
@@ -27,7 +27,7 @@ alias un='paru -R'
 # Android
 alias adbls='adb shell ps -A | grep -E "facebook|instagram|musically|snapchat|messenger|spotify|pubg"'
 adbkill() {
-  adb shell "ps -A | grep $1 | awk '{print \$2}' | while read pid; do su -c "kill -9 \$pid"; done"
+  adb shell "ps -A | grep $1 | awk '{print \$2}' | while read pid; do su -c 'kill -9 '\$pid; done"
 }
 
 # Misc
@@ -48,7 +48,7 @@ totv() { rsync -rlth --chmod=g+w --info=progress2 --partial "$@" beijing:/mnt/mu
 zds() {
   zellij list-sessions --short | while IFS= read -r session; do
     if [[ $session =~ .*-.* ]]; then
-      zellij delete-session --force $session
+      zellij delete-session --force "$session"
     fi
   done
 }
