@@ -1,0 +1,6 @@
+[Unit]
+Description=Merge dotfiles from GitHub main into this machine
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/dotfiles-pull

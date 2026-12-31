@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10"
+cd ~/dotfiles
+nvim=.config/nvim
+
+stop() {
+  echo "$1" >&2
+  notify-send -a dotfiles "Dotfiles not updated" "$1" || true
+  exit 1
+}
+
+git fetch -q origin && git -C "$nvim" fetch -q origin || {
+  echo "GitHub not reachable, trying again later"
+  exit 0
+}
+
+if git merge-base --is-ancestor origin/main HEAD &&
+  git merge-base --is-ancestor origin/laptop HEAD &&
+  git merge-base --is-ancestor HEAD origin/laptop; then
+  echo "up to date"
+  exit 0
+fi
+
+[[ $(git branch --show-current) == laptop ]] || stop "~/dotfiles is not on the laptop branch"
+[[ $(git -C "$nvim" branch --show-current) == main ]] || stop "The Neovim config is not on main"
+[[ -z $(git status --porcelain) ]] || stop "There are uncommitted changes in ~/dotfiles"
+
+for branch in laptop main; do
+  git merge -q --no-edit -m "merge(laptop): updating with $branch" "origin/$branch" || {
+    git merge --abort
+    stop "origin/$branch conflicts with this machine's settings"
+  }
+done
+
+git -C "$nvim" merge -q --ff-only "$(git rev-parse "HEAD:$nvim")" || stop "The Neovim config has diverged from main"
+stow . || stop "stow found conflicting files"
+git push -q origin laptop || stop "Updated here, but the push to GitHub failed"
+git log -1 --format='updated to %h %s'
