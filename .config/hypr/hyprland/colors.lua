@@ -22,7 +22,6 @@ hl.config({
 				angle = 90,
 			},
 		},
-		border_size = 2,
 	},
 	group = {
 		col = {

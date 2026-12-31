@@ -14,7 +14,7 @@ layout {
         pane size="65%" focus=true command="nvim" {
             args "."
         }
-        pane size="50%"
+        pane size="35%"
     }
 
     tab name="Infra" cwd="~/infra" {

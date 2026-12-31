@@ -14,32 +14,15 @@ If you plan to use these dotfiles on a new install, be sure to follow the [Arch 
 
 #### Dependency Installation
 
-Now that you have a working system, set up an AUR helper (I use [`paru`](https://github.com/Morganamilo/paru)) so we can install all of our package dependencies. `./install_packages.sh` will take a while to finish executing if you did not modify the package list (`pkgs.txt`).
-
-```bash
-cd /tmp
-git clone https://aur.archlinux.org/paru.git
-cd paru
-makepkg -si
-
-cd
-git clone https://github.com/gradyl16/dotfiles
-cd dotfiles/utils
-./install_pkgs.sh
-```
+Package lists, services and a bootstrap script live in my private `infra` repo, under `install/`: `bootstrap.sh` installs paru, every package,
+these dotfiles (with `stow`), and enables services. For someone else using these dots: install
+[`paru`](https://github.com/Morganamilo/paru), then whatever the configs below need.
 
 #### Third Party Dependencies
 
-I use a variety of software that isn't packaged by Arch or the community (or that I prefer from another provider). Here you can find the installation documentation for each piece of software.
-
-- `colorls` => `gem install colorls`
-- [Oh My Posh](https://ohmyposh.dev/docs/installation/linux) (Shell decorator) => `curl -s https://ohmyposh.dev/install.sh | bash -s`
-
-> [!IMPORTANT]
-> My Zellij config will *not* work unless the autolock path is changed to match your user. Currently, it's hardcoded to my desktop user.
-- [Zellij](https://zellij.dev/documentation/installation.html) (Terminal Multiplexer) => `cargo install zellij --locked`
-
-- [Bun](https://bun.com/docs/installation) (Bundler) => `curl -fsSL https://bun.com/install | bash`
+- [Zellij](https://zellij.dev/documentation/installation.html) (terminal multiplexer) => `cargo install zellij --locked`
+  (0.45 or newer, for the bundled [zjstatus](https://github.com/dj95/zjstatus) bar)
+- [Bun](https://bun.com/docs/installation) (bundler) => `curl -fsSL https://bun.com/install | bash`
 
 ---
 
@@ -69,7 +52,7 @@ systemctl status udevmon
 Make sure you do not have conflicting dotfiles. `stow` will throw errors if you have your own config that differs. Additionally, naive usage of certain `stow` flags may be destructive if used without care.
 
 > [!IMPORTANT]
-> Make sure you want to use all utilities in my dotfiles. If not, manage `dotfiles/*` and `pkgs.txt` accordingly.
+> Make sure you want to use all utilities in my dotfiles. If not, manage `dotfiles/*` accordingly.
 
 ```bash
 sudo pacman -S stow  # For symlink creation and dotfile maintenance over time
@@ -84,19 +67,41 @@ Make sure to edit `/etc/pacman.conf` with the options "Color" and "ILoveCandy"
 
 ## Special Notes
 
+### Machines
+
+| Branch | Machine | Desktop |
+|---|---|---|
+| `main` | shibuya (three monitors) | Hyprland |
+| `main` | beijing (server) | i3: `i3`, `i3status-rust`, `picom`, `rofi`, `dunst`, `xsettingsd` and `.Xresources` are only for it |
+| `laptop` | tokyo | Hyprland |
+
+`laptop` is `main` plus tokyo's own monitors, lock screen, bar, font size, backlight and zellij settings.
+Merge `main` into it to update tokyo.
+
+### Zellij
+
+New sessions use the `soft` layout. Opening a terminal while no `Environment` session is running
+creates one from `layouts/environment.kdl`, with its programs already started.
+
+### Wayle
+
+Settings changed in wayle's UI go to `~/.config/wayle/runtime.toml`, which `stow` leaves alone. To save them:
+`cp ~/.config/wayle/runtime.toml ~/dotfiles/.config/wayle/`
+
 ### Neovim
 
 This config has an entire repository to itself. If you don't recursively clone subprojects, you won't have my neovim config.
 
 ### Kitty
 
-`s` as an alias for `kitten ssh` will only work if you are not inside of a `zellij` session. For some reason, the keypass protocol buil into kitty doesn't work inside of `zellij`. If you are regularly connecting to remotes from inside of `zellij`, use the default `ssh` client.
+`s` as an alias for `kitten ssh` will only work if you are not inside of a `zellij` session. For some reason, the keypass protocol built into kitty doesn't work inside of `zellij`. If you are regularly connecting to remotes from inside of `zellij`, use the default `ssh` client.
 
 ## References
 
 ### Themes
 
-- [Catppuccin](https://catppuccin.com) (Mocha)
+- [Catppuccin](https://catppuccin.com) Frappé everywhere, official ports where they exist. kitty, zellij and Neovim use
+  the Mocha accents on top of Frappé for a more pastel look
 
 ## Misc
 
