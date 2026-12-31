@@ -16,8 +16,8 @@ elif [ "$h" -lt 12 ]; then greet="Good morning"
 elif [ "$h" -lt 18 ]; then greet="Good afternoon"
 else greet="Good evening"; fi
 
-text=c6d0f5ff; sub=b5bfe2ff; ov1=838ba7ff; green=a6d189ff; mauve=ca9ee6ff
-red=e78284ff; peach=ef9f76ff; glass=30344699; none=00000000
+text=c6d0f5ff; sub=b5bfe2ff; ov1=838ba7ff; green=a6e3a1ff; mauve=cba6f7ff
+red=f38ba8ff; peach=fab387ff; glass=30344699; none=00000000
 
 exec i3lock --nofork \
   --image="$img" --fill \

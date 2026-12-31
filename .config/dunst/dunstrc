@@ -16,10 +16,10 @@ max_icon_size = 48
 separator_color = frame
 background = "#303446"
 foreground = "#c6d0f5"
-frame_color = "#8caaee"
-highlight = "#a6d189"
+frame_color = "#89b4fa"
+highlight = "#a6e3a1"
 
 [urgency_low]
 frame_color = "#51576d"
 [urgency_critical]
-frame_color = "#ef9f76"
+frame_color = "#fab387"

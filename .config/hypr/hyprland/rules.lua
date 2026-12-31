@@ -11,9 +11,9 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "firefox-layout",
+	name = "brave-layout",
 	match = {
-		class = "firefox",
+		class = "brave-browser",
 	},
 	workspace = "3",
 	no_initial_focus = true,

@@ -24,7 +24,7 @@ shopt -s globstar
 # ===============
 
 # === SHELL DECORATION ===
-command -v vivid >/dev/null && export LS_COLORS="$(vivid generate catppuccin-frappe)"
+command -v vivid >/dev/null && export LS_COLORS="$(vivid generate catppuccin-frappe-pastel)"
 command -v starship >/dev/null && eval "$(starship init bash)"
 # ========================
 

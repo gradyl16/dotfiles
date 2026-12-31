@@ -1,46 +1,46 @@
 local M = {}
 
-M.rosewater = 'rgb(f2d5cf)'
-M.rosewaterAlpha = 'f2d5cf'
+M.rosewater = 'rgb(f5e0dc)'
+M.rosewaterAlpha = 'f5e0dc'
 
-M.flamingo = 'rgb(eebebe)'
-M.flamingoAlpha = 'eebebe'
+M.flamingo = 'rgb(f2cdcd)'
+M.flamingoAlpha = 'f2cdcd'
 
-M.pink = 'rgb(f4b8e4)'
-M.pinkAlpha = 'f4b8e4'
+M.pink = 'rgb(f5c2e7)'
+M.pinkAlpha = 'f5c2e7'
 
-M.mauve = 'rgb(ca9ee6)'
-M.mauveAlpha = 'ca9ee6'
+M.mauve = 'rgb(cba6f7)'
+M.mauveAlpha = 'cba6f7'
 
-M.red = 'rgb(e78284)'
-M.redAlpha = 'e78284'
+M.red = 'rgb(f38ba8)'
+M.redAlpha = 'f38ba8'
 
-M.maroon = 'rgb(ea999c)'
-M.maroonAlpha = 'ea999c'
+M.maroon = 'rgb(eba0ac)'
+M.maroonAlpha = 'eba0ac'
 
-M.peach = 'rgb(ef9f76)'
-M.peachAlpha = 'ef9f76'
+M.peach = 'rgb(fab387)'
+M.peachAlpha = 'fab387'
 
-M.yellow = 'rgb(e5c890)'
-M.yellowAlpha = 'e5c890'
+M.yellow = 'rgb(f9e2af)'
+M.yellowAlpha = 'f9e2af'
 
-M.green = 'rgb(a6d189)'
-M.greenAlpha = 'a6d189'
+M.green = 'rgb(a6e3a1)'
+M.greenAlpha = 'a6e3a1'
 
-M.teal = 'rgb(81c8be)'
-M.tealAlpha = '81c8be'
+M.teal = 'rgb(94e2d5)'
+M.tealAlpha = '94e2d5'
 
-M.sky = 'rgb(99d1db)'
-M.skyAlpha = '99d1db'
+M.sky = 'rgb(89dceb)'
+M.skyAlpha = '89dceb'
 
-M.sapphire = 'rgb(85c1dc)'
-M.sapphireAlpha = '85c1dc'
+M.sapphire = 'rgb(74c7ec)'
+M.sapphireAlpha = '74c7ec'
 
-M.blue = 'rgb(8caaee)'
-M.blueAlpha = '8caaee'
+M.blue = 'rgb(89b4fa)'
+M.blueAlpha = '89b4fa'
 
-M.lavender = 'rgb(babbf1)'
-M.lavenderAlpha = 'babbf1'
+M.lavender = 'rgb(b4befe)'
+M.lavenderAlpha = 'b4befe'
 
 M.text = 'rgb(c6d0f5)'
 M.textAlpha = 'c6d0f5'

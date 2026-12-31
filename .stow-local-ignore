@@ -20,6 +20,7 @@ _darcs
 # This repo's own files
 ^/\.stow-local-ignore
 ^/BASE_INSTALL\.md
+^/pastel\.sh
 .+\.bak
 
 # Written by wayle itself (settings changed in its UI). Copy it into the repo to save it:
