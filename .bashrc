@@ -101,6 +101,10 @@ export GPG_TTY=$(tty)
 gpg-connect-agent updatestartuptty /bye > /dev/null
 # =================
 
+if [[ -n "$ZELLIJ" ]]; then
+    PROMPT_COMMAND+=('printf "\033]0;%s\007" bash')
+fi
+
 # Terminal multiplexing
 # Not over SSH: you are usually already inside zellij on the machine you came from.
 # For zellij on a remote host anyway: ssh -t host zellij attach --create Environment

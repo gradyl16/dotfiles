@@ -309,6 +309,49 @@ plugins {
         triggers "nvim|vim|git|fzf|zoxide|atuin"
     }
     compact-bar location="zellij:compact-bar"
+    soft-bar location="file:~/.config/zellij/plugins/zjstatus.wasm" {
+        color_base "#303446"
+        color_surface0 "#414559"
+        color_subtext "#a5adce"
+        color_lavender "#b4befe"
+        color_pink "#f5c2e7"
+        color_mauve "#cba6f7"
+        color_blue "#89b4fa"
+        color_green "#a6e3a1"
+        color_yellow "#f9e2af"
+        color_peach "#fab387"
+        format_left "{mode} {tabs}"
+        format_right "#[fg=$mauve]#[bg=$mauve,fg=$base,bold] {session} #[fg=$mauve]"
+        format_space ""
+        format_hide_on_overlength "true"
+        format_precedence "lrc"
+        border_enabled "false"
+        hide_frame_for_single_pane "false"
+        pane_frame_style "full"
+        mode_normal "#[fg=$lavender]#[bg=$lavender,fg=$base,bold] NORMAL #[fg=$lavender]"
+        mode_locked "#[fg=$pink]#[bg=$pink,fg=$base,bold] LOCKED #[fg=$pink]"
+        mode_pane "#[fg=$green]#[bg=$green,fg=$base,bold] PANE #[fg=$green]"
+        mode_tab "#[fg=$blue]#[bg=$blue,fg=$base,bold] TAB #[fg=$blue]"
+        mode_resize "#[fg=$peach]#[bg=$peach,fg=$base,bold] RESIZE #[fg=$peach]"
+        mode_move "#[fg=$peach]#[bg=$peach,fg=$base,bold] MOVE #[fg=$peach]"
+        mode_scroll "#[fg=$yellow]#[bg=$yellow,fg=$base,bold] SCROLL #[fg=$yellow]"
+        mode_search "#[fg=$yellow]#[bg=$yellow,fg=$base,bold] SEARCH #[fg=$yellow]"
+        mode_enter_search "#[fg=$yellow]#[bg=$yellow,fg=$base,bold] ENTER SEARCH #[fg=$yellow]"
+        mode_rename_tab "#[fg=$blue]#[bg=$blue,fg=$base,bold] RENAME TAB #[fg=$blue]"
+        mode_rename_pane "#[fg=$green]#[bg=$green,fg=$base,bold] RENAME PANE #[fg=$green]"
+        mode_session "#[fg=$mauve]#[bg=$mauve,fg=$base,bold] SESSION #[fg=$mauve]"
+        mode_prompt "#[fg=$mauve]#[bg=$mauve,fg=$base,bold] PROMPT #[fg=$mauve]"
+        mode_tmux "#[fg=$mauve]#[bg=$mauve,fg=$base,bold] TMUX #[fg=$mauve]"
+        tab_normal "#[fg=$surface0]#[bg=$surface0,fg=$subtext] {name}{sync_indicator}{fullscreen_indicator}{floating_indicator} #[fg=$surface0]"
+        tab_active "#[fg=$pink]#[bg=$pink,fg=$base,bold] {name}{sync_indicator}{fullscreen_indicator}{floating_indicator} #[fg=$pink]"
+        tab_separator " "
+        tab_sync_indicator " 󰓦"
+        tab_fullscreen_indicator " 󰊓"
+        tab_floating_indicator " 󰹙"
+        tab_display_count "9"
+        tab_truncate_start_format "#[fg=$subtext]+{count} "
+        tab_truncate_end_format "#[fg=$subtext] +{count}"
+    }
     configuration location="zellij:configuration"
     filepicker location="zellij:strider" {
         cwd "/"
@@ -359,7 +402,7 @@ default_mode "normal"
 // The name of the default layout to load on startup
 // Default: "default"
 // 
-default_layout "compact"
+default_layout "soft"
  
 // The folder in which Zellij will look for layouts
 // (Requires restart). Default: ~/.config/zellij/layouts, which is where ours are.
@@ -385,7 +428,15 @@ default_layout "compact"
 //   - true (default, enabled)
 //   - false
 // 
-pane_frames false
+pane_frames true
+pane_frame_style "full"
+mouse_hover_tips false
+
+ui {
+    pane_frames {
+        rounded_corners true
+    }
+}
  
 // When attaching to an existing session with other users,
 // should the session be mirrored (true)
