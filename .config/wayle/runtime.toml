@@ -1,0 +1,57 @@
+[general]
+font-sans = "Proxima Nova"
+
+[bar]
+scale = 0.949999988079071
+inset-edge = 0.5
+inset-ends = 0.75
+padding = 0.5
+padding-ends = 0.75
+background-opacity = 50
+border-location = "top"
+border-width = 4
+rounding = "md"
+shadow = "floating"
+
+[[bar.layout]]
+monitor = "*"
+show = true
+left = ["dashboard"]
+center = [
+    "hyprland-workspaces",
+    "clock",
+    "systray",
+]
+right = [
+    "network",
+    { name = "audio", modules = [
+    "microphone",
+    "volume",
+] },
+    "bluetooth",
+    "battery",
+    "media",
+    "notifications",
+]
+
+[styling.palette]
+bg = "#232634"
+surface = "#292c3c"
+elevated = "#303446"
+fg = "#c6d0f5"
+fg-muted = "#b5bfe2"
+primary = "#a6d189"
+red = "#e78284"
+yellow = "#e5c890"
+green = "#a6d189"
+blue = "#8caaee"
+
+[wallpaper]
+transition-fps = 120
+cycling-directory = "/home/dylen/Pictures/wallpapers/catppuccin/dominik-mayer-7.jpg"
+cycling-same-image = true
+
+[[wallpaper.monitors]]
+name = "eDP-1"
+fit-mode = "fill"
+wallpaper = "/home/dylen/Pictures/wallpapers/catppuccin/abstract-swirls.jpg"

@@ -1,42 +1,48 @@
+-- Catppuccin Frappé palette (official port: github.com/catppuccin/hyprland)
+local M = require("hyprland.catppuccin-frappe")
+
+hl.window_rule({
+	match = {
+		xwayland = true,
+	},
+	border_color = M.peach,
+})
+
 hl.config({
 	general = {
 		col = {
 			active_border = {
-				colors = {
-					"rgb(45475a)",
-					"rgb(cba6f7)",
-				},
+				colors = { M.blue, M.mauve },
 				angle = 90,
 			},
-			inactive_border = "rgba(45475aAA)",
-			nogroup_border = "rgba(1e1e2eDD)",
+			inactive_border = M.surface1,
+			nogroup_border = M.surface0,
 			nogroup_border_active = {
-				colors = {
-					"rgb(cba6f7)",
-					"rgb(45475a)",
-				},
+				colors = { M.blue, M.mauve },
 				angle = 90,
 			},
 		},
+		border_size = 2,
 	},
 	group = {
 		col = {
-			border_active = {
-				colors = { "rgb(45475a)", "rgb(cba6f7)" },
+			border_inactive = {
+				colors = { M.blue, M.mauve },
 				angle = 90,
 			},
-			border_inactive = "rgba(45475aAA)",
-		},
-
-		groupbar = {
-			col = {
-				active = "rgb(cba6f7)",
-				inactive = "rgb(1e1e2e)",
+			border_active = {
+				colors = { M.blue, M.green },
+				angle = 90,
 			},
 		},
-	},
-
-	misc = {
-		background_color = "rgb(1e1e2e)",
+		groupbar = {
+			col = {
+				active = {
+					colors = { M.lavender, M.green },
+					angle = 90,
+				},
+				inactive = M.surface1,
+			},
+		},
 	},
 })

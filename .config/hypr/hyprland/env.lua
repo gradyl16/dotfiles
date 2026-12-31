@@ -10,6 +10,9 @@
 -- Themes
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+-- Catppuccin Frappé Green (official catppuccin/cursors), installed in ~/.icons
+hl.env("XCURSOR_THEME", "catppuccin-frappe-green-cursors")
+hl.env("HYPRCURSOR_THEME", "catppuccin-frappe-green-cursors")
 
 hl.env("GDK_BACKEND", "wayland,x11,*")
 hl.env("QT_QPA_PLATFORM","wayland;xcb")

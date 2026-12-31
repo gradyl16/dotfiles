@@ -1,17 +1,17 @@
 -- =================
 -- === Variables ===
 -- =================
---
--- See https://wiki.hypr.land/Configuring/Basics/Variables/
 
 hl.config({
 	general = {
 		border_size = 2,
+		gaps_in = 3,
+		gaps_out = 10,
 	},
 	group = {
 		merge_groups_on_drag = false,
 		groupbar = {
-			indicator_height = 5,
+			indicator_height = 4,
 			render_titles = false,
 			keep_upper_gap = false,
 
@@ -34,6 +34,13 @@ hl.config({
 	},
 	dwindle = {
 		preserve_split = true,
+	},
+	-- XWayland apps can't do fractional scaling: Hyprland would draw them at the logical
+	-- size and resample the bitmap (×0.75 on HDMI-A-1, ×1.5 on DP-2), which garbles text.
+	-- Render them at native pixels instead (crisp; on DP-2 they appear smaller, fix per app
+	-- with QT_SCALE_FACTOR / GDK_SCALE if needed).
+	xwayland = {
+		force_zero_scaling = true,
 	},
 	misc = {
 		disable_hyprland_logo = true,
