@@ -4,7 +4,7 @@
 
 local main_mod = "SUPER"
 
-local term = os.getenv("HOME") .. "/.config/hypr/scripts/term.sh"  -- kitty, smaller font on DP-2
+local term = "kitty"
 local file_manager = "nemo"
 local browser = "brave"
 local menu = "fuzzel"
