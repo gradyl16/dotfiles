@@ -75,8 +75,9 @@ Make sure to edit `/etc/pacman.conf` with the options "Color" and "ILoveCandy"
 | `main` | beijing (server) | i3: `i3`, `i3status-rust`, `picom`, `rofi`, `dunst`, `xsettingsd` and `.Xresources` are only for it |
 | `laptop` | tokyo | Hyprland |
 
-`laptop` is `main` plus tokyo's own monitors, lock screen, bar, font size, backlight and zellij settings.
-Merge `main` into it to update tokyo.
+`laptop` is `main` plus tokyo's own monitors, lock screen, bar, font size, idle and zellij settings.
+tokyo merges `main` into it by itself every hour (`dotfiles-pull`, only on that branch) and sends a
+notification if it can't. tokyo's Neovim config follows `main` of its own repo.
 
 ### Zellij
 
