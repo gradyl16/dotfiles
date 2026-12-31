@@ -28,6 +28,7 @@ right = [
     "microphone",
     "volume",
 ] },
+    "bluetooth",
     "media",
     "notifications",
 ]
