@@ -1,8 +1,5 @@
+# ls aliases (colorls)
 if [ -x /usr/bin/dircolors ]; then
-  alias ls='lsd'
-  alias l='lsd'
-  alias ll='lsd -lh'
-  alias la='lsd -lah'
   alias dir='dir --color=auto'
   alias vdir='vdir --color=auto'
 
@@ -11,6 +8,10 @@ if [ -x /usr/bin/dircolors ]; then
   alias egrep='egrep --color=auto'
 fi
 
+alias ls='lsd'
+alias ll='lsd -lA'
+alias la='lsd -A'
+alias l='lsd -l'
 
 # Dir changing shortcuts
 alias ..='cd ..'
@@ -32,7 +33,14 @@ adbkill() {
 # Misc
 alias s='kitten ssh'
 alias g='git'
+
+if [ "$HOSTNAME" = beijing ] && [ -x ~/infra/selfhost/dc ]; then
+  alias dc='sudo ~/infra/selfhost/dc'
+fi
 alias pipsh='pipenv shell --fancy'
+
+tomovies() { rsync -rlth --chmod=g+w --info=progress2 --partial "$@" beijing:/mnt/multi/media/movies/; }
+totv() { rsync -rlth --chmod=g+w --info=progress2 --partial "$@" beijing:/mnt/multi/media/tv/; }
 
 zds() {
   zellij list-sessions --short | while IFS= read -r session; do

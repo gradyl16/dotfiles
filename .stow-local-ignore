@@ -1,0 +1,27 @@
+# What `stow .` must NOT link into ~. Replaces stow's built-in list, so that list is repeated
+# first (from the GNU Stow manual, "Types And Syntax Of Ignore Lists").
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# This repo's own files
+^/\.stow-local-ignore
+^/BASE_INSTALL\.md
+.+\.bak
+
+# Written by wayle itself (settings changed in its UI). Copy it into the repo to save it:
+#   cp ~/.config/wayle/runtime.toml ~/dotfiles/.config/wayle/
+^/\.config/wayle/runtime\.toml

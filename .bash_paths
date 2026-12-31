@@ -1,5 +1,11 @@
-export PATH="$PATH:$HOME/.local/bin"
-export PATH="$PATH:$HOME/.cargo/bin"
-export PATH="$PATH:$HOME/.bun/bin"
-export PATH="$PATH:/usr/local/go/bin"
-export PATH="$PATH:/usr/local/pgsql/bin"
+# Append each dir to PATH once, and only if it exists. Safe to source repeatedly
+# (nested shells, zellij panes, .bash_profile -> .bashrc).
+_path_add() { [[ -d "$1" && ":$PATH:" != *":$1:"* ]] && PATH="$PATH:$1"; return 0; }
+_path_add "$HOME/.local/bin"
+_path_add "$HOME/.cargo/bin"
+_path_add "$HOME/.bun/bin"
+_path_add "/usr/local/go/bin"
+_path_add "/usr/local/pgsql/bin"
+_path_add "$HOME/.spicetify"
+unset -f _path_add
+export PATH

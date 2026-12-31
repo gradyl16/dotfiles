@@ -41,55 +41,8 @@ xterm*|rxvt*)
     ;;
 esac
 
-# Enable color support of (regular) ls
-if [ -x /usr/bin/dircolors ]; then
-    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-fi
-
-# Catppuccin Mocha for the raw tty
-if [ "$TERM" = "linux" ]; then
-	printf %b '\e[40m' '\e[8]' # set default background to color 0 (base)
-	printf %b '\e[37m' '\e[8]' # set default foreground to color 7 (text)
-	printf %b '\e]P01e1e2e'    # black          -> base
-	printf %b '\e]P8585b70'    # bright-black   -> surface2
-	printf %b '\e]P1f38ba8'    # red            -> red
-	printf %b '\e]P9eba0ac'    # bright-red     -> maroon
-	printf %b '\e]P2a6e3a1'    # green          -> green
-	printf %b '\e]PA94e2d5'    # bright-green   -> teal
-	printf %b '\e]P3f9e2af'    # brown          -> yellow
-	printf %b '\e]PBfab387'    # bright-brown   -> peach
-	printf %b '\e]P489b4fa'    # blue           -> blue
-	printf %b '\e]PCb4befe'    # bright-blue    -> lavender
-	printf %b '\e]P5cba6f7'    # magenta        -> mauve
-	printf %b '\e]PDf5c2e7'    # bright-magenta -> pink
-	printf %b '\e]P689dceb'    # cyan           -> sky
-	printf %b '\e]PE74c7ec'    # bright-cyan    -> sapphire
-	printf %b '\e]P7cdd6f4'    # white          -> text
-	printf %b '\e]PFbac2de'    # bright-white   -> subtext1
-	clear
-fi
-
-export MANPAGER="/usr/bin/less -s -M +Gg"
-export LESS_TERMCAP_mb=$'\e[1;31m'      # begin bold
-export LESS_TERMCAP_md=$'\e[1;34m'      # begin blink
-export LESS_TERMCAP_so=$'\e[01;45;37m'  # begin reverse video
-export LESS_TERMCAP_us=$'\e[01;36m'     # begin underline
-export LESS_TERMCAP_me=$'\e[0m'         # reset bold/blink
-export LESS_TERMCAP_se=$'\e[0m'         # reset reverse video
-export LESS_TERMCAP_ue=$'\e[0m'         # reset underline
-export GROFF_NO_SGR=1                   # for konsole
-
-eval "$(oh-my-posh init bash --config "$HOME/.config/oh-my-posh/powerlevel10k_catppuccin_mocha.omp.json")"
-eval "$(oh-my-posh enable upgrade)"
-
-# Zoxide support (better version of cd)
-eval "$(zoxide init bash)"
-
-# Catppuccin Mocha for Docker BuildKit (run=mauve, cancel/warning=yellow, error=red)
-export BUILDKIT_COLORS="run=203,166,247:cancel=249,226,175:error=243,139,168:warning=249,226,175"
-
-# Colored GCC warnings and errors
-export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
+command -v vivid >/dev/null && export LS_COLORS="$(vivid generate catppuccin-frappe)"
+command -v starship >/dev/null && eval "$(starship init bash)"
 # ========================
 
 # === Cmd line QoL ===
@@ -103,6 +56,9 @@ if [ -f ~/.bash_paths ]; then
     . ~/.bash_paths
 fi
 
+# Better dir navigation
+eval "$(zoxide init bash)"
+
 # Enable programmable completion features (you don't need to
 # enable this, if it's already enabled in /etc/bash.bashrc and
 # /etc/profile sources /etc/bash.bashrc).
@@ -113,6 +69,7 @@ if ! shopt -oq posix; then
     . /etc/bash_completion
   fi
 fi
+# ========================
 
 # Neovim (editor) env vars
 export EDITOR="nvim"
@@ -144,15 +101,34 @@ export GPG_TTY=$(tty)
 gpg-connect-agent updatestartuptty /bye > /dev/null
 # =================
 
+if [[ -n "$ZELLIJ" ]]; then
+    PROMPT_COMMAND+=('printf "\033]0;%s\007" bash')
+fi
+
 # Terminal multiplexing
-if [[ -z "$ZELLIJ" ]]; then
-    sessions=$(zellij list-sessions --short 2>/dev/null)
-    if [[ -n "$sessions" ]]; then
-        zellij attach "$(head -n 1 <<< "$sessions")"
+# Not over SSH: you are usually already inside zellij on the machine you came from.
+# For zellij on a remote host anyway: ssh -t host zellij attach --create Environment
+if [[ -z "$ZELLIJ" && -z "$SSH_CONNECTION" ]] && command -v zellij >/dev/null; then
+    sessions=$(zellij list-sessions --no-formatting 2>/dev/null)
+    if grep '^Environment \[' <<< "$sessions" | grep -qv '(EXITED'; then
+        zellij attach "$(zellij list-sessions --short | head -n 1)"
     else
-        zellij attach --create Environment
+        zellij delete-session Environment &>/dev/null
+        zellij attach --create Environment options --default-layout environment
     fi
 fi
 
 # Display cool art
-fastfetch
+command -v fastfetch >/dev/null && fastfetch
+
+# Problems found by the daily health check (~/infra/maintenance), until they're fixed
+if [[ -s /var/lib/health/problems ]]; then
+  mapfile -t _hp < <(grep -v '^failed services:' /var/lib/health/problems)
+  _hf=$(systemctl --failed --no-legend --plain | awk '{print $1}' | paste -sd' ')
+  [[ -n $_hf ]] && _hp=("failed services: $_hf (systemctl status NAME)" "${_hp[@]}")
+  if ((${#_hp[@]})); then
+    printf '\033[1;31mhealth:\033[0m %s\n' "${_hp[0]}"
+    ((${#_hp[@]} > 1)) && printf '        and %d more (sudo health)\n' $((${#_hp[@]} - 1))
+  fi
+  unset _hp _hf
+fi
